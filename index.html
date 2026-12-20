@@ -188,7 +188,7 @@ header .wrap{transition:min-height .25s}header.solid .wrap{min-height:64px}
 .route{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:stretch}
 .map{border-radius:18px;overflow:hidden;min-height:420px;background:var(--card);border:1px solid var(--line);position:relative}
 .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.map .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:linear-gradient(rgba(18,41,26,.55),rgba(18,41,26,.75)),url(img/0992-s.webp) center/cover;color:#fff}
+.map .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:linear-gradient(rgba(18,41,26,.55),rgba(18,41,26,.75)),url(img/cong-s.webp) center/cover;color:#fff}
 .from{display:grid;gap:10px;margin:20px 0}
 .from a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;font-weight:500;min-height:52px}
 .from a:hover{border-color:var(--green)}
@@ -234,6 +234,7 @@ header .wrap{transition:min-height .25s}header.solid .wrap{min-height:64px}
 
 <div class="hero" id="top">
   <div class="slide on"><picture><source media="(max-width:700px)" srcset="img/0978.webp"><img src="img/0993-l.webp" alt="Nhà gạch mái lá bên hàng hoa giấy hồng" fetchpriority="high"></picture></div>
+  <div class="slide"><picture><source media="(max-width:700px)" srcset="img/cong.webp"><img src="img/cong.webp" alt="Cổng chào Khu du lịch sinh thái nghỉ dưỡng Mientay Lodge" loading="lazy"></picture></div>
   <div class="slide"><picture><source media="(max-width:700px)" srcset="img/0974.webp"><img src="img/0985-l.webp" alt="Vườn hoa và bảng hiệu Khu sinh thái Mientay Lodge" loading="lazy"></picture></div>
   <div class="hcap"><div class="wrap"><div class="in">
     <svg><use href="#lotus"/></svg>
@@ -441,7 +442,7 @@ header .wrap{transition:min-height .25s}header.solid .wrap{min-height:64px}
   const watch=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>rvo.observe(el));
   // dynamic content
   const exImg=[['0974','cup'],['0976','cam'],['0977','leaf'],['0978','bed']];
-  const pics=['0993','0985','0992','0990','0975','0974','0980','0986','0976','0977','0978','0979','0981','0982','0987','0988','0989','0991'];
+  const pics=['cong','0993','0985','0992','0990','0975','0974','0980','0986','0976','0977','0978','0979','0981','0982','0987','0988','0989','0991'];
   const g=$('gal');
   const REELS=[['851528827839646','0992'],['2031371447481002','0990'],['1577965166685125','0988']];
   function vids(){const [L,S]=T[lang].vid;
