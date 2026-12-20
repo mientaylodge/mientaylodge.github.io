@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MienTay Lodge Sa Đéc – Nghỉ dưỡng, thư giãn, khám phá miền Tây</title>
-<meta name="claude:search" content="Trang web Khu Du Lịch MienTay Lodge ở làng hoa Sa Đéc, Đồng Tháp: nghỉ dưỡng, café miền Tây, vườn hoa check-in và không gian sinh thái. Khách xem ảnh, trải nghiệm, thư viện, video soạn tin đặt dịch vụ gửi bằng tin nhắn điện thoại hoặc Messenger, xem đường đến trên bản đồ, theo dõi fanpage Facebook và chuyển ngôn ngữ Việt hoặc Anh. Ảnh lớn nhà mái lá hoa giấy, nền kem, xanh lá đậm, nút vàng, họa tiết hoa sen, chữ có chân và chữ viết tay.">
+<meta name="claude:search" content="Trang web Khu Du Lịch MienTay Lodge ở làng hoa Sa Đéc, Đồng Tháp: nghỉ dưỡng, café miền Tây, vườn hoa check-in và không gian sinh thái. Khách xem ảnh, trải nghiệm, thư viện, video soạn tin đặt dịch vụ gửi bằng tin nhắn điện thoại hoặc Messenger, xem đường đến trên bản đồ, theo dõi fanpage Facebook và chuyển sáu ngôn ngữ: Việt, Anh, Trung, Hàn, Nhật, Pháp. Ảnh lớn nhà mái lá hoa giấy, nền kem, xanh lá đậm, nút vàng, họa tiết hoa sen, chữ có chân và chữ viết tay.">
 <meta name="description" content="Khu Du Lịch MienTay Lodge, làng hoa Sa Đéc, Đồng Tháp. Nghỉ dưỡng, thư giãn, café miền Tây giữa không gian rừng nhiệt đới xanh mát.">
 <meta property="og:title" content="MienTay Lodge Sa Đéc">
 <meta property="og:description" content="Nghỉ dưỡng, thư giãn, khám phá miền Tây sông nước tại làng hoa Sa Đéc.">
@@ -38,7 +38,7 @@ a{color:inherit}img{display:block;max-width:100%}
 /* header */
 header{position:fixed;inset:0 0 auto;z-index:10;color:#fff;transition:background .25s}
 header.solid,header.open{background:rgba(18,41,26,.96)}
-header .wrap{display:flex;align-items:center;gap:22px;min-height:76px}
+header .wrap{display:flex;align-items:center;gap:clamp(8px,2vw,22px);min-height:76px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
 .logo svg{width:46px;height:40px;color:var(--gold)}
 .logo b{display:block;font:700 20px/1 "Cormorant Garamond",serif;letter-spacing:.04em}
@@ -50,7 +50,7 @@ nav a:hover,nav a.on{border-color:var(--gold)}
 .hbtn .line{color:#fff;min-height:40px;padding:0 16px}.hbtn .btn{min-height:40px;padding:0 18px}
 .menu{display:none;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer}
 @media(max-width:1060px){nav{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;background:rgba(18,41,26,.98);padding:8px 20px 18px}nav a{padding:12px 0;border:0;border-bottom:1px solid rgba(255,255,255,.1)}header.open nav{display:flex}.menu{display:block}}
-.hbtn .btn{white-space:nowrap}.logo b{white-space:nowrap}@media(max-width:620px){.hbtn>.btn{display:none}.hbtn .line{display:none}.logo b{font-size:16px}.hbtn svg{display:none}.hbtn .btn{padding:0 14px;font-size:14px}}
+.hbtn .btn{white-space:nowrap}.logo b{white-space:nowrap}@media(max-width:620px){.lang select{max-width:112px;font-size:13px;padding:0 26px 0 10px;background-position:right 8px center}.logo svg{width:36px}.hbtn>.btn{display:none}.hbtn .line{display:none}.logo b{font-size:16px}.hbtn svg{display:none}.hbtn .btn{padding:0 14px;font-size:14px}}
 
 /* hero */
 .hero{position:relative;height:min(92vh,760px);min-height:560px;background:var(--deep);color:#fff;overflow:hidden}
@@ -122,8 +122,15 @@ section{padding:76px 0;position:relative}
 .gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
 .gal button{flex:0 0 min(70%,280px);scroll-snap-align:start;padding:0;border:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:var(--deep)}
 .gal img{width:100%;aspect-ratio:3/4;object-fit:cover}
-.galnav{display:flex;gap:10px;justify-content:center;margin-top:16px}
-.galnav .btn{color:#fff}
+.gal{overflow:hidden;display:block;padding:0;scroll-snap-type:none;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:14px;width:max-content;animation:mq 70s linear infinite}
+.gal:hover .track,.gal:focus-within .track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(calc(-50% - 7px))}}
+.track button{flex:0 0 auto;width:clamp(200px,24vw,280px);transition:transform .4s,box-shadow .4s}
+.track button:hover{transform:translateY(-6px) scale(1.03);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.gal.alt .track{animation-direction:reverse}
+.gal+.gal{margin-top:14px}
+@media(prefers-reduced-motion:reduce){.gal{overflow-x:auto}.track{animation:none}}
 .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),300px));gap:20px;justify-content:center;margin-top:44px}
 .vid{position:relative;display:block;border-radius:16px;overflow:hidden;text-decoration:none;color:#fff}
 .vid img{width:100%;aspect-ratio:4/5;object-fit:cover}.vid iframe{display:block;width:100%;aspect-ratio:9/16;border:0;background:#000}
@@ -159,9 +166,7 @@ footer .soc svg{width:20px;height:20px}
 .float{position:fixed;right:16px;bottom:16px;z-index:8;display:grid;gap:10px}
 .float a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 13px "Be Vietnam Pro",sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.28)}
 /* v4 additions */
-.lang{display:flex;border:1px solid rgba(255,255,255,.5);border-radius:999px;overflow:hidden}
-.lang button{background:none;border:0;color:#fff;font:600 13px "Be Vietnam Pro",sans-serif;min-width:40px;min-height:36px;cursor:pointer}
-.lang button.on{background:var(--gold);color:#1c2a12}
+.lang{position:relative}.lang select{appearance:none;-webkit-appearance:none;background:rgba(255,255,255,.08) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%2712%27%3E%3Cpath d=%27M2 4l4 4 4-4%27 stroke=%27%23e5c76b%27 stroke-width=%272%27 fill=%27none%27/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid rgba(255,255,255,.55);border-radius:999px;color:#fff;font:600 14px "Be Vietnam Pro",sans-serif;min-height:40px;padding:0 32px 0 14px;cursor:pointer}.lang select option{color:#1d2a1c;background:#fff}
 header .wrap{transition:min-height .25s}header.solid .wrap{min-height:64px}
 .slide.on img{animation:kb 9s ease-out forwards}
 @keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
@@ -221,7 +226,7 @@ header .wrap{transition:min-height .25s}header.solid .wrap{min-height:64px}
   <a class="logo" href="#top"><svg><use href="#house"/></svg><span><b>MIENTAY LODGE</b><small>Sa Đéc, Đồng Tháp</small></span></a>
   <nav id="nav"><a href="#top" class="on" data-en="Home">Trang chủ</a><a href="#gioi-thieu" data-en="About">Giới thiệu</a><a href="#luu-tru" data-en="Stay">Lưu trú</a><a href="#am-thuc" data-en="Café">Ẩm thực &amp; Café</a><a href="#trai-nghiem" data-en="Experiences">Trải nghiệm</a><a href="#thu-vien" data-en="Gallery">Thư viện</a><a href="#duong-den" data-en="Getting here">Đường đến</a></nav>
   <div class="hbtn">
-    <div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-l="vi" class="on">VI</button><button type="button" data-l="en">EN</button></div>
+    <div class="lang"><select id="lang" aria-label="Ngôn ngữ / Language"><option value="vi">🇻🇳 Tiếng Việt</option><option value="en">🇬🇧 English</option><option value="zh">🇨🇳 中文</option><option value="ko">🇰🇷 한국어</option><option value="ja">🇯🇵 日本語</option><option value="fr">🇫🇷 Français</option></select></div>
     <a class="btn" href="#dat-dich-vu"><svg><use href="#cal"/></svg><span data-en="Book now">Đặt dịch vụ</span></a>
   </div>
   <button class="menu" id="mn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg></button>
@@ -299,8 +304,8 @@ header .wrap{transition:min-height .25s}header.solid .wrap{min-height:64px}
 
 <section class="lib" id="thu-vien"><div class="wrap">
   <div class="title rv"><h2 data-en="Gallery">Thư viện</h2><svg><use href="#lotus"/></svg></div>
-  <div class="gal rv" id="gal" tabindex="0" aria-label="Thư viện ảnh"></div>
-  <div class="galnav"><button class="btn line" id="gp" type="button" data-en="← Previous">← Trước</button><button class="btn line" id="gn" type="button" data-en="Next →">Sau →</button></div>
+  <div class="gal rv" id="gal"><div class="track" id="tr1"></div></div>
+  <div class="gal alt rv" id="gal2"><div class="track" id="tr2"></div></div>
   <div class="vids" id="vids"></div>
 </div></section>
 
@@ -390,11 +395,29 @@ header .wrap{transition:min-height .25s}header.solid .wrap{min-height:64px}
   const T={vi:{ex:[['Café Miền Tây','Thư giãn giữa vườn xanh'],['Vườn hoa & Check-in','Không gian rực rỡ, đậm chất Sa Đéc'],['Không gian sinh thái','Hòa mình vào thiên nhiên trong lành'],['Nghỉ dưỡng','Không gian yên bình, gần gũi, mộc mạc']],
     from:[['Từ vị trí của bạn',''],['Từ TP. Hồ Chí Minh','Thành phố Hồ Chí Minh'],['Từ Cần Thơ','Cần Thơ'],['Từ Cao Lãnh','Cao Lãnh, Đồng Tháp'],['Từ Vĩnh Long','Vĩnh Long']],go:'Xem đường đi',
     msg:(d)=>`Chào MienTay Lodge, ${d.ten?d.ten+' ':'mình '}muốn đặt dịch vụ:\n- Dịch vụ: ${d.dv}\n- Ngày đến: ${d.ngay}${d.ve?'\n- Ngày về: '+d.ve:''}\n- Giờ dự kiến: ${d.gio}\n- Số khách: ${d.khach}\nNhờ Lodge xác nhận giúp nhé.`,
-    cp:'Đã chép. Mở Messenger và dán để gửi, hoặc bấm Gửi tin nhắn SMS.',cpx:'Không chép được, hãy bôi đen tin nhắn và chép tay.',sh:'Nút chia sẻ sẽ hoạt động khi web được đăng lên địa chỉ riêng.',unk:'chưa rõ',img:'Ảnh MienTay Lodge'},
+    cp:'Đã chép. Mở Messenger và dán để gửi, hoặc bấm Gửi tin nhắn SMS.',cpx:'Không chép được, hãy bôi đen tin nhắn và chép tay.',sh:'Nút chia sẻ sẽ hoạt động khi web được đăng lên địa chỉ riêng.',unk:'chưa rõ',img:'Ảnh MienTay Lodge',vid:['Xem video','trên Facebook'],title:'MienTay Lodge Sa Đéc – Nghỉ dưỡng, thư giãn, khám phá miền Tây'},
    en:{ex:[['Mekong Café','Relax in a green garden'],['Flowers & Photo spots','Vibrant, true Sa Dec style'],['Eco garden','Immerse yourself in fresh nature'],['Stay','Peaceful, homely and rustic']],
     from:[['From your location',''],['From Ho Chi Minh City','Ho Chi Minh City'],['From Can Tho','Can Tho'],['From Cao Lanh','Cao Lanh, Dong Thap'],['From Vinh Long','Vinh Long']],go:'Get directions',
     msg:(d)=>`Hello MienTay Lodge, ${d.ten?'this is '+d.ten+'. ':''}I would like to book:\n- Service: ${d.dv}\n- Arrival: ${d.ngay}${d.ve?'\n- Departure: '+d.ve:''}\n- Time: ${d.gio}\n- Guests: ${d.khach}\nPlease confirm. Thank you!`,
-    cp:'Copied. Open Messenger and paste it, or tap Send SMS.',cpx:'Could not copy, please select the text and copy it.',sh:'Sharing works once the site is on its own address.',unk:'not sure',img:'MienTay Lodge photo'}};
+    cp:'Copied. Open Messenger and paste it, or tap Send SMS.',cpx:'Could not copy, please select the text and copy it.',sh:'Sharing works once the site is on its own address.',unk:'not sure',img:'MienTay Lodge photo',vid:['Watch video','on Facebook'],title:'MienTay Lodge Sa Dec – Relax, unwind, discover the Mekong Delta'},
+   zh:{ex:[['湄公河咖啡','在绿色花园中放松'],['花园与打卡','缤纷多彩，沙沥风情'],['生态空间','融入清新自然'],['休闲度假','宁静、亲切、质朴']],
+    from:[['',''],['从胡志明市出发','Ho Chi Minh City'],['从芹苴出发','Can Tho'],['从高岭出发','Cao Lanh, Dong Thap'],['从永隆出发','Vinh Long']],go:'查看路线',
+    msg:(d)=>`您好 MienTay Lodge，${d.ten?'我是'+d.ten+'，':''}我想预订：\n- 服务：${d.dv}\n- 到达：${d.ngay}${d.ve?'\n- 离开：'+d.ve:''}\n- 时间：${d.gio}\n- 人数：${d.khach}\n请帮忙确认，谢谢！`,
+    cp:'已复制。打开 Messenger 粘贴发送，或点击发送短信。',cpx:'无法复制，请手动选中文字复制。',sh:'网站上线后即可分享。',unk:'未定',img:'MienTay Lodge 照片',vid:['观看视频','（Facebook）'],title:'MienTay Lodge 沙沥 – 休闲、放松、探索湄公河三角洲'},
+   ko:{ex:[['메콩 카페','푸른 정원에서 휴식'],['꽃정원 & 포토존','화사한 사덱 감성'],['생태 공간','맑은 자연 속으로'],['숙박','평화롭고 아늑한 공간']],
+    from:[['',''],['호찌민시에서','Ho Chi Minh City'],['껀터에서','Can Tho'],['까오라인에서','Cao Lanh, Dong Thap'],['빈롱에서','Vinh Long']],go:'길찾기',
+    msg:(d)=>`안녕하세요 MienTay Lodge, ${d.ten?d.ten+'입니다. ':''}예약하고 싶어요:\n- 서비스: ${d.dv}\n- 도착일: ${d.ngay}${d.ve?'\n- 출발일: '+d.ve:''}\n- 시간: ${d.gio}\n- 인원: ${d.khach}\n확인 부탁드립니다. 감사합니다!`,
+    cp:'복사했어요. Messenger에 붙여넣거나 SMS 보내기를 누르세요.',cpx:'복사할 수 없어요. 텍스트를 선택해 복사해 주세요.',sh:'웹사이트가 정식 주소에 올라가면 공유할 수 있어요.',unk:'미정',img:'MienTay Lodge 사진',vid:['영상 보기','(Facebook)'],title:'MienTay Lodge 사덱 – 휴식, 힐링, 메콩 델타 탐험'},
+   ja:{ex:[['メコンカフェ','緑の庭でひと休み'],['花園 & フォトスポット','鮮やかなサデックらしさ'],['エコ空間','爽やかな自然に包まれて'],['宿泊','穏やかで素朴な空間']],
+    from:[['',''],['ホーチミン市から','Ho Chi Minh City'],['カントーから','Can Tho'],['カオランから','Cao Lanh, Dong Thap'],['ヴィンロンから','Vinh Long']],go:'ルートを見る',
+    msg:(d)=>`MienTay Lodge様、${d.ten?d.ten+'と申します。':''}予約をお願いします：\n- サービス：${d.dv}\n- 到着日：${d.ngay}${d.ve?'\n- 出発日：'+d.ve:''}\n- 時間：${d.gio}\n- 人数：${d.khach}\nご確認をお願いします。`,
+    cp:'コピーしました。Messengerに貼り付けるか、SMSを送るを押してください。',cpx:'コピーできません。文字を選択してコピーしてください。',sh:'サイト公開後に共有できます。',unk:'未定',img:'MienTay Lodgeの写真',vid:['動画を見る','（Facebook）'],title:'MienTay Lodge サデック – くつろぎ・癒し・メコンデルタ'},
+   fr:{ex:[['Café du Mékong','Détente dans un jardin verdoyant'],['Fleurs & coins photo','Couleurs éclatantes de Sa Đéc'],['Espace nature','Immersion dans une nature fraîche'],['Séjour','Paisible, chaleureux et rustique']],
+    from:[['',''],['Depuis Hô Chi Minh-Ville','Ho Chi Minh City'],['Depuis Cần Thơ','Can Tho'],['Depuis Cao Lãnh','Cao Lanh, Dong Thap'],['Depuis Vĩnh Long','Vinh Long']],go:'Itinéraire',
+    msg:(d)=>`Bonjour MienTay Lodge, ${d.ten?'je suis '+d.ten+'. ':''}Je souhaite réserver :\n- Service : ${d.dv}\n- Arrivée : ${d.ngay}${d.ve?'\n- Départ : '+d.ve:''}\n- Heure : ${d.gio}\n- Personnes : ${d.khach}\nMerci de confirmer !`,
+    cp:'Copié. Collez-le dans Messenger ou touchez Envoyer un SMS.',cpx:'Copie impossible, sélectionnez le texte pour le copier.',sh:'Le partage fonctionnera une fois le site en ligne.',unk:'à préciser',img:'Photo MienTay Lodge',vid:['Voir la vidéo','sur Facebook'],title:'MienTay Lodge Sa Đéc – Détente et découverte du delta du Mékong'}};
+  const TR={"Home": ["首页", "홈", "ホーム", "Accueil"], "About": ["关于我们", "소개", "紹介", "À propos"], "Stay": ["住宿", "숙박", "宿泊", "Séjour"], "Café": ["咖啡", "카페", "カフェ", "Café"], "Experiences": ["体验", "체험", "体験", "Expériences"], "Gallery": ["相册", "갤러리", "ギャラリー", "Galerie"], "Getting here": ["交通指南", "오시는 길", "アクセス", "Accès"], "Book now": ["立即预订", "예약하기", "予約する", "Réserver"], "Relax – Unwind – Discover<br>the Mekong Delta": ["休闲 – 放松 – 探索<br>湄公河三角洲", "휴식 – 힐링 – 탐험<br>메콩 델타", "くつろぎ – 癒し – 発見<br>メコンデルタ", "Se reposer – Se détendre – Découvrir<br>le delta du Mékong"], "Discover now →": ["立即探索 →", "지금 둘러보기 →", "今すぐ見る →", "Découvrir →"], "Arrival": ["到达日期", "도착일", "到着日", "Arrivée"], "Departure": ["离开日期", "출발일", "出発日", "Départ"], "Guests": ["人数", "인원", "人数", "Personnes"], "1 guest": ["1人", "1명", "1名", "1 personne"], "2 guests": ["2人", "2명", "2名", "2 personnes"], "3 to 5 guests": ["3至5人", "3~5명", "3〜5名", "3 à 5 personnes"], "6 to 10 guests": ["6至10人", "6~10명", "6〜10名", "6 à 10 personnes"], "Over 10 guests": ["10人以上", "10명 이상", "10名以上", "Plus de 10 personnes"], "Check availability": ["查询空位", "예약 가능 확인", "空き状況を確認", "Vérifier la disponibilité"], "Lush green<br>spaces": ["绿意<br>盎然", "푸르고<br>시원한 공간", "緑あふれる<br>空間", "Espaces<br>verdoyants"], "Stay close<br>to nature": ["亲近<br>自然", "자연 속<br>휴식", "自然に<br>寄り添う滞在", "Séjour<br>en pleine nature"], "Mekong<br>café": ["湄公河<br>咖啡", "메콩<br>카페", "メコン<br>カフェ", "Café<br>du Mékong"], "Flower garden<br>photo spots": ["花园<br>打卡", "꽃정원<br>포토존", "花園の<br>フォトスポット", "Jardin fleuri<br>coins photo"], "Explore Sa Dec<br>flower village": ["探访沙沥<br>花村", "사덱 꽃마을<br>체험", "サデック<br>花の村を体験", "Découvrir le village<br>des fleurs de Sa Đéc"], "About us": ["关于我们", "소개", "私たちについて", "À propos"], "MienTay Lodge<br>Sa Dec Eco Retreat": ["MienTay Lodge<br>沙沥生态度假村", "MienTay Lodge<br>사덱 생태 휴양지", "MienTay Lodge<br>サデック・エコリトリート", "MienTay Lodge<br>Écolodge de Sa Đéc"], "A place to rest and unwind in lush greenery, full of Mekong Delta charm. Inspired by rustic tropical rainforests, the lodge is covered by hundreds of plant species such as firecracker banana, elephant ear, cycad, dracaena and aglaonema, with soft gravel paths throughout.": ["在充满湄公河风情的绿意中休憩放松。这里以质朴的热带雨林为灵感，种植了数百种植物，如红蕉、海芋、苏铁、龙血树和粗肋草，处处铺有柔软的碎石小径。", "메콩 델타의 정취가 가득한 푸른 자연 속에서 쉬고 힐링하는 곳입니다. 소박한 열대우림에서 영감을 받아 홍초, 알로카시아, 소철, 드라세나, 아글라오네마 등 수백 종의 식물로 덮여 있으며 부드러운 자갈길이 이어집니다.", "メコンデルタの趣あふれる緑の中で、ゆったりくつろげる場所。素朴な熱帯雨林をイメージし、ヒメバショウ、クワズイモ、ソテツ、ドラセナ、アグラオネマなど数百種の植物に覆われ、柔らかな砂利道が続きます。", "Un lieu pour se reposer au cœur d'une verdure luxuriante, plein du charme du delta du Mékong. Inspiré des forêts tropicales, le lodge abrite des centaines d'espèces de plantes : bananier d'ornement, oreille d'éléphant, cycas, dracaena, aglaonema, le long de doux chemins de gravier."], "MienTay Lodge invites you to reconnect with nature, enjoy coffee in a green garden and discover the beauty of Sa Dec flower village, Dong Thap.": ["MienTay Lodge 邀您回归自然，在绿色花园中品味咖啡，探索同塔省沙沥花村之美。", "MienTay Lodge에서 자연과 하나 되어 푸른 정원 속 커피를 즐기고, 동탑성 사덱 꽃마을의 아름다움을 만나보세요.", "MienTay Lodgeで自然とふれあい、緑の庭でコーヒーを味わい、ドンタップ省サデック花の村の美しさを発見してください。", "MienTay Lodge vous invite à renouer avec la nature, savourer un café dans un jardin verdoyant et découvrir le village des fleurs de Sa Đéc, Đồng Tháp."], "Learn more →": ["了解更多 →", "자세히 보기 →", "詳しく見る →", "En savoir plus →"], "Experiences at MienTay Lodge": ["MienTay Lodge 体验", "MienTay Lodge 체험", "MienTay Lodgeでの体験", "Expériences à MienTay Lodge"], "About Sa Dec": ["关于沙沥", "사덱 이야기", "サデックへ", "Sa Đéc"], "Discover the century-old flower village": ["探索百年花村", "100년 꽃마을 탐방", "百年の花の村を巡る", "Découvrez le village des fleurs centenaire"], "Plan your visit →": ["规划行程 →", "방문 계획하기 →", "アクセスを見る →", "Préparer la visite →"], "Stay & Café": ["住宿与咖啡", "숙박 &amp; 카페", "宿泊 &amp; カフェ", "Séjour &amp; Café"], "Thatched cottages in a flower garden": ["花园中的茅草屋", "꽃정원 속 초가집", "花園に佇む茅葺きの家", "Chaumières dans un jardin fleuri"], "Rustic brick cottages with thatched roofs, surrounded by bright bougainvillea and greenery: peaceful and homely.": ["质朴的砖墙茅草屋，被缤纷的三角梅和绿植环绕，宁静而温馨。", "화사한 부겐빌레아와 초록 식물에 둘러싸인 소박한 벽돌 초가집으로, 평화롭고 아늑합니다.", "鮮やかなブーゲンビリアと緑に囲まれた素朴なレンガ造りの茅葺きの家。穏やかで温かみがあります。", "Chaumières rustiques en brique entourées de bougainvilliers éclatants et de verdure : paisibles et chaleureuses."], "Room types, rates and amenities: coming soon": ["房型、价格及设施：即将更新", "객실 종류, 요금, 편의시설: 업데이트 예정", "客室タイプ・料金・設備：近日公開", "Types de chambres, tarifs et équipements : bientôt"], "Ask for availability": ["咨询空房", "객실 문의", "空室を問い合わせる", "Demander les disponibilités"], "Coffee in the rainforest": ["雨林中的咖啡", "열대우림 속 커피", "熱帯雨林でコーヒーを", "Un café dans la forêt tropicale"], "Enjoy a fragrant cup of coffee in a cool green space and recharge for the day.": ["在清凉的绿色空间里品一杯香浓咖啡，为新的一天充电。", "시원한 초록 공간에서 향긋한 커피 한 잔으로 하루의 에너지를 충전하세요.", "涼やかな緑の空間で香り高いコーヒーを味わい、一日のエネルギーを充電しましょう。", "Savourez un café parfumé dans un espace vert et frais pour bien commencer la journée."], "Menu and prices: coming soon": ["菜单和价格：即将更新", "메뉴와 가격: 업데이트 예정", "メニュー・料金：近日公開", "Menu et prix : bientôt"], "Reserve a table": ["预订座位", "테이블 예약", "席を予約", "Réserver une table"], "MienTay Lodge Eco Tourism Area": ["MienTay Lodge 生态旅游区", "MienTay Lodge 생태관광지", "MienTay Lodge エコツーリズムエリア", "Site écotouristique MienTay Lodge"], "Tran Thi Nhuong Street, Tan Duong, Dong Thap (Sa Dec flower village area)": ["同塔省新阳 陈氏让街（沙沥花村一带）", "동탑성 떤즈엉, 쩐티녀엉 거리 (사덱 꽃마을 인근)", "ドンタップ省タンズオン、チャン・ティ・ニュオン通り（サデック花の村エリア）", "Rue Trần Thị Nhượng, Tân Dương, Đồng Tháp (village des fleurs de Sa Đéc)"], "Directions from my location": ["从我的位置导航", "내 위치에서 길찾기", "現在地からのルート", "Itinéraire depuis ma position"], "Google Maps calculates the distance and travel time for you.": ["Google 地图将为您计算距离和行程时间。", "Google 지도가 거리와 소요 시간을 계산해 드립니다.", "Googleマップが距離と所要時間を計算します。", "Google Maps calcule la distance et le temps de trajet."], "Open the map to see the exact location": ["打开地图查看准确位置", "지도를 열어 정확한 위치를 확인하세요", "地図を開いて正確な場所を確認", "Ouvrez la carte pour voir l'emplacement exact"], "Open Google Maps": ["打开 Google 地图", "Google 지도 열기", "Googleマップを開く", "Ouvrir Google Maps"], "Follow us": ["关注我们", "팔로우", "フォロー", "Suivez-nous"], "Join us on Facebook": ["在 Facebook 上关注我们", "Facebook에서 만나요", "Facebookでつながろう", "Rejoignez-nous sur Facebook"], "people follow our fanpage for new photos, events and offers.": ["人关注我们的主页，获取最新照片、活动和优惠。", "명이 팬페이지에서 새 사진, 이벤트, 혜택을 받아보고 있어요.", "人がファンページで新着写真・イベント・特典をチェックしています。", "personnes suivent notre page pour les photos, événements et offres."], "Follow fanpage": ["关注主页", "팬페이지 팔로우", "ページをフォロー", "Suivre la page"], "Message us": ["发送消息", "메시지 보내기", "メッセージを送る", "Nous écrire"], "Share this page": ["分享本页", "이 페이지 공유", "このページを共有", "Partager cette page"], "Sightseeing tour agency · 27K followers": ["观光旅游 · 2.7万关注者", "관광 · 팔로워 2.7만", "観光 · フォロワー2.7万人", "Tourisme · 27 k abonnés"], "View post": ["查看帖子", "게시물 보기", "投稿を見る", "Voir la publication"], "Reels": ["短视频", "릴스", "リール", "Reels"], "Contact": ["联系我们", "연락처", "お問い合わせ", "Contact"], "Visit MienTay Lodge": ["欢迎光临 MienTay Lodge", "MienTay Lodge 방문", "MienTay Lodgeへようこそ", "Venir à MienTay Lodge"], "Address": ["地址", "주소", "住所", "Adresse"], "Tran Thi Nhuong St, Tan Duong, Dong Thap": ["同塔省新阳 陈氏让街", "동탑성 떤즈엉, 쩐티녀엉 거리", "ドンタップ省タンズオン、チャン・ティ・ニュオン通り", "Rue Trần Thị Nhượng, Tân Dương, Đồng Tháp"], "Phone": ["电话", "전화", "電話", "Téléphone"], "Opening hours": ["营业时间", "영업시간", "営業時間", "Horaires"], "07:00 – 22:00, every day": ["每天 07:00 – 22:00", "매일 07:00 – 22:00", "毎日 07:00 – 22:00", "07h00 – 22h00, tous les jours"], "Book a service": ["预订服务", "서비스 예약", "サービス予約", "Réserver un service"], "Choose your details and we will prepare a message for you to send by SMS or Messenger, or simply call us.": ["选择信息后，系统会为您生成消息，可通过短信或 Messenger 发送，也可直接致电。", "정보를 선택하면 SMS나 Messenger로 보낼 메시지가 자동 작성됩니다. 전화로도 문의하실 수 있어요.", "内容を選ぶと、SMSまたはMessengerで送るメッセージを自動作成します。お電話でもどうぞ。", "Choisissez vos informations : nous préparons un message à envoyer par SMS ou Messenger, ou appelez-nous."], "Service": ["服务", "서비스", "サービス", "Service"], "Café & relaxing": ["咖啡与休闲", "카페 &amp; 휴식", "カフェ・くつろぎ", "Café &amp; détente"], "Photo spots": ["拍照打卡", "포토존", "写真撮影", "Coins photo"], "Eco-garden visit": ["参观生态园", "생태정원 관람", "エコガーデン見学", "Visite du jardin"], "Overnight stay": ["住宿", "숙박", "宿泊", "Nuitée"], "Group tour, event": ["团体游、活动", "단체, 행사", "団体・イベント", "Groupe, événement"], "Departure (if staying)": ["离开日期（如住宿）", "출발일 (숙박 시)", "出発日（宿泊の場合）", "Départ (si séjour)"], "Arrival time": ["预计到达时间", "도착 예정 시간", "到着予定時刻", "Heure d'arrivée"], "Your name": ["您的姓名", "성함", "お名前", "Votre nom"], "Prepare booking message": ["生成预订消息", "예약 메시지 작성", "予約メッセージを作成", "Préparer le message"], "Copy message": ["复制消息", "메시지 복사", "メッセージをコピー", "Copier le message"], "Send SMS": ["发送短信", "SMS 보내기", "SMSを送る", "Envoyer un SMS"], "Open Messenger": ["打开 Messenger", "Messenger 열기", "Messengerを開く", "Ouvrir Messenger"], "Call 0976 133 999": ["致电 0976 133 999", "전화 0976 133 999", "電話 0976 133 999", "Appeler le 0976 133 999"], "Connect with us": ["关注我们", "소셜 채널", "SNSでつながる", "Suivez-nous"], "Call": ["致电", "전화", "電話", "Appel"], "Close": ["关闭", "닫기", "閉じる", "Fermer"]};
+  const LI={zh:0,ko:1,ja:2,fr:3};
   const dir=o=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(DEST)+(o?'&origin='+encodeURIComponent(o):'');
   // header + back to top
   const hd=$('hd'),tb=$('top2');
@@ -421,14 +444,15 @@ header .wrap{transition:min-height .25s}header.solid .wrap{min-height:64px}
   const pics=['0993','0985','0992','0990','0975','0974','0980','0986','0976','0977','0978','0979','0981','0982','0987','0988','0989','0991'];
   const g=$('gal');
   const REELS=[['851528827839646','0992'],['2031371447481002','0990'],['1577965166685125','0988']];
-  function vids(){const L=lang==='en'?'Watch video':'Xem video',S=lang==='en'?'on Facebook':'trên Facebook';
+  function vids(){const [L,S]=T[lang].vid;
     $('vids').innerHTML=REELS.map(([id,img],i)=>{const u='https://www.facebook.com/reel/'+id;
       return preview?`<a class="vid rv${i?' d'+i:''}" href="${u}"><img src="img/${img}-s.webp" alt="" loading="lazy"><span class="play">▶</span><b>${L} ${i+1} ${S}</b></a>`
       :`<div class="vid rv${i?' d'+i:''}"><iframe title="${L} ${i+1}" src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(u)}&show_text=false&width=300" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>`}).join('')}
   function render(){vids();
     const L=T[lang];
     $('exp').innerHTML=exImg.map(([f,ic],i)=>`<article class="rv${i?' d'+Math.min(i,3):''}"><img src="img/${f}-s.webp" alt="${L.ex[i][0]}" loading="lazy"><div class="cap"><h3><svg><use href="#${ic}"/></svg>${L.ex[i][0]}</h3><p>${L.ex[i][1]}</p></div></article>`).join('');
-    g.innerHTML=pics.map((f,i)=>`<button type="button" data-i="${i}" aria-label="${L.img} ${i+1}"><img src="img/${f}-s.webp" alt="${L.img} ${i+1}" loading="lazy"></button>`).join('');
+    const half=Math.ceil(pics.length/2),item=(f,i,dup)=>`<button type="button" data-i="${i}" aria-label="${L.img} ${i+1}"${dup?' tabindex="-1" aria-hidden="true"':''}><img src="img/${f}-s.webp" alt="${dup?'':L.img+' '+(i+1)}" loading="lazy"></button>`;
+    [[$('tr1'),0,half],[$('tr2'),half,pics.length]].forEach(([el,a,b])=>{const set=pics.slice(a,b);el.innerHTML=set.map((f,k)=>item(f,a+k,0)).join('')+set.map((f,k)=>item(f,a+k,1)).join('')});
     $('from').innerHTML=L.from.slice(1).map(([t,o])=>`<a href="${dir(o)}">${t}<span>${L.go} →</span></a>`).join('');
     watch();
   }
@@ -440,11 +464,8 @@ header .wrap{transition:min-height .25s}header.solid .wrap{min-height:64px}
   if(FB_MESSENGER){$('fbmsg').href=FB_MESSENGER;document.querySelectorAll('.msg2').forEach(a=>a.href=FB_MESSENGER)}
   $('share').addEventListener('click',e=>{e.preventDefault();if(preview){$('shs').textContent=T[lang].sh;return}open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href.split('#')[0]),'_blank')});
   // gallery + lightbox
-  const step=d=>g.scrollBy({left:d*g.clientWidth*.8,behavior:'smooth'});
-  $('gp').onclick=()=>step(-1);$('gn').onclick=()=>step(1);
-  g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
   let cur=0;const lb=$('lb'),show=i=>{cur=(i+pics.length)%pics.length;$('lbi').src=`img/${pics[cur]}.webp`;$('lbi').alt=`${T[lang].img} ${cur+1}`};
-  g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(+b.dataset.i);lb.showModal()});
+  const onG=e=>{const b=e.target.closest('button');if(!b)return;show(+b.dataset.i);lb.showModal()};g.addEventListener('click',onG);$('gal2').addEventListener('click',onG);
   $('lbp').onclick=()=>show(cur-1);$('lbn').onclick=()=>show(cur+1);$('lbc').onclick=()=>lb.close();
   lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
   lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
@@ -464,16 +485,15 @@ header .wrap{transition:min-height .25s}header.solid .wrap{min-height:64px}
   // language
   function setLang(l){
     lang=l;document.documentElement.lang=l;
-    document.querySelectorAll('[data-en]').forEach(el=>{if(el.dataset.vi===undefined)el.dataset.vi=el.innerHTML;el.innerHTML=l==='en'?el.dataset.en:el.dataset.vi});
-    document.querySelectorAll('[data-en-ph]').forEach(el=>{if(el.dataset.viPh===undefined)el.dataset.viPh=el.placeholder;el.placeholder=l==='en'?el.dataset.enPh:el.dataset.viPh});
-    document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
-    document.title=l==='en'?'MienTay Lodge Sa Dec – Relax, unwind, discover the Mekong Delta':'MienTay Lodge Sa Đéc – Nghỉ dưỡng, thư giãn, khám phá miền Tây';
+    document.querySelectorAll('[data-en]').forEach(el=>{if(el.dataset.vi===undefined)el.dataset.vi=el.innerHTML;el.innerHTML=l==='vi'?el.dataset.vi:l==='en'?el.dataset.en:((TR[el.dataset.en]||[])[LI[l]]||el.dataset.en)});
+    document.querySelectorAll('[data-en-ph]').forEach(el=>{if(el.dataset.viPh===undefined)el.dataset.viPh=el.placeholder;el.placeholder=l==='vi'?el.dataset.viPh:el.dataset.enPh});
+    $('lang').value=l;document.title=T[l].title;
     render();if($('msg').style.display==='block')build();
     try{localStorage.setItem('mtl-lang',l)}catch{}
   }
-  document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+  $('lang').addEventListener('change',e=>setLang(e.target.value));
   let saved='vi';try{saved=localStorage.getItem('mtl-lang')||'vi'}catch{}
-  setLang(saved==='en'?'en':'vi');
+  setLang(T[saved]?saved:'vi');
   // nav highlight
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
   ['gioi-thieu','luu-tru','am-thuc','trai-nghiem','thu-vien','duong-den'].forEach(i=>io.observe($(i)));
