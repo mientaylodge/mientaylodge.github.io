@@ -136,7 +136,7 @@ section{padding:76px 0;position:relative}
 .gal.alt .track{animation-direction:reverse}
 .gal+.gal{margin-top:14px}
 @media(prefers-reduced-motion:reduce){.gal{overflow-x:auto}.track{animation:none}}
-.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),300px));gap:20px;justify-content:center;margin-top:44px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),270px));gap:20px;justify-content:center;margin-top:44px}
 .vid{position:relative;display:block;border-radius:16px;overflow:hidden;text-decoration:none;color:#fff}
 .vid img{width:100%;aspect-ratio:4/5;object-fit:cover}.vid iframe{display:block;width:100%;aspect-ratio:9/16;border:0;background:#000}
 .vid .play{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;background:var(--gold);color:#1c2a12;display:grid;place-items:center;font-size:22px;padding-left:4px}
@@ -489,10 +489,10 @@ header .wrap{transition:min-height .25s}header.solid .wrap{min-height:64px}
   const exImg=[['0974','cup'],['0976','cam'],['0977','leaf'],['0978','bed']];
   const pics=['cong','0993','0985','0992','0990','0975','0974','0980','0986','0976','0977','0978','0979','0981','0982','0987','0988','0989','0991'];
   const g=$('gal');
-  const REELS=[['851528827839646','0992'],['2031371447481002','0990'],['1577965166685125','0988']];
+  const REELS=[['851528827839646','0992'],['2031371447481002','0990'],['1577965166685125','0988'],['https://www.facebook.com/share/r/1DjUGuSGw1/','cong']];
   function vids(){const [L,S]=T[lang].vid;
-    $('vids').innerHTML=REELS.map(([id,img],i)=>{const u='https://www.facebook.com/reel/'+id;
-      return preview?`<a class="vid rv${i?' d'+i:''}" href="${u}"><img src="img/${img}-s.webp" alt="" loading="lazy"><span class="play">▶</span><b>${L} ${i+1} ${S}</b></a>`
+    $('vids').innerHTML=REELS.map(([id,img],i)=>{const share=/^https/.test(id),u=share?id:'https://www.facebook.com/reel/'+id;
+      return preview||share?`<a class="vid rv${i?' d'+i:''}" href="${u}"><img src="img/${img}-s.webp" alt="" loading="lazy"><span class="play">▶</span><b>${L} ${i+1} ${S}</b></a>`
       :`<div class="vid rv${i?' d'+i:''}"><iframe title="${L} ${i+1}" src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(u)}&show_text=false&width=300" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>`}).join('')}
   function render(){vids();
     const L=T[lang];
