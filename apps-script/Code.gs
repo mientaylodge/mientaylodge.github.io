@@ -55,7 +55,7 @@ function json_(obj) {
 /** Web đọc nội dung */
 function doGet() {
   var cd = {};
-  rows_('CaiDat').forEach(function (r) { if (r.khoa && r.khoa !== 'email_nhan_don') cd[r.khoa] = r.giatri; });
+  rows_('CaiDat').forEach(function (r) { if (r.khoa && !/^(email_|zalo_)/.test(r.khoa)) cd[r.khoa] = r.giatri; }); // không lộ email, mã Zalo
   var today = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
   var uudai = rows_('UuDai').filter(function (r) {
     if (!r.hethan) return true;
@@ -80,15 +80,16 @@ function doPost(e) {
     var row = [new Date(), clip(d.ten), "'" + clip(d.sodienthoai), clip(d.dichvu), clip(d.ngayden), clip(d.ngayve), clip(d.gio), clip(d.sokhach), clip(d.ngonngu), clip(d.ghichu), 'Mới'];
     sh.appendRow(row);
 
-    var to = '';
-    rows_('CaiDat').forEach(function (r) { if (r.khoa === 'email_nhan_don') to = r.giatri; });
-    if (to) {
-      var body = 'Có yêu cầu đặt dịch vụ mới từ web MienTay Lodge:\n\n' +
+    var cfg = caiDat_();
+    var to = cfg.email_nhan_don || '';
+    var body = 'Có yêu cầu đặt dịch vụ mới từ web MienTay Lodge:\n\n' +
         'Tên: ' + row[1] + '\nSố điện thoại: ' + clip(d.sodienthoai) + '\nDịch vụ: ' + row[3] +
         '\nNgày đến: ' + row[4] + (row[5] ? '\nNgày về: ' + row[5] : '') + '\nGiờ dự kiến: ' + row[6] +
         '\nSố khách: ' + row[7] + '\nNgôn ngữ khách dùng: ' + row[8] + (row[9] ? '\nGhi chú: ' + row[9] : '') +
         '\n\nXem tất cả tại: ' + ss.getUrl();
-      MailApp.sendEmail(to, 'Đặt chỗ mới: ' + row[1] + ' – ' + row[4], body);
+    if (to) MailApp.sendEmail(to, 'Đặt chỗ mới: ' + row[1] + ' – ' + row[4], body);
+    if (cfg.zalo_bot_token && cfg.zalo_chat_id) {
+      try { zaloGui_(cfg, '🔔 CÓ KHÁCH ĐẶT PHÒNG / DỊCH VỤ\n\n' + body.split('\n\nXem tất cả')[0].replace(/^.*\n\n/, '') + '\n\nĐã gửi mail về ' + to); } catch (z) {}
     }
     return json_({ ok: true });
   } catch (err) {
@@ -96,4 +97,42 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+/* ===== Báo đơn mới qua Zalo Bot (bot.zaloplatforms.com) =====
+ * 1. Tạo bot tại bot.zaloplatforms.com, chép mã bot (dạng 123456:abcxyz).
+ * 2. Tab CaiDat thêm dòng: khoa = zalo_bot_token, giatri = mã bot.
+ * 3. Người nhận (A Nhiều) mở Zalo, tìm bot, nhắn cho bot một tin bất kỳ (ví dụ: xin chào).
+ * 4. Trong Apps Script chọn hàm layZaloChatId rồi bấm Chạy: mã người nhận tự ghi vào CaiDat (zalo_chat_id)
+ *    và bot gửi thử một tin.
+ */
+function caiDat_() {
+  var o = {};
+  rows_('CaiDat').forEach(function (r) { if (r.khoa) o[r.khoa] = r.giatri; });
+  return o;
+}
+function zaloGui_(cfg, text) {
+  var r = UrlFetchApp.fetch('https://bot-api.zaloplatforms.com/bot' + cfg.zalo_bot_token + '/sendMessage', {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+    payload: JSON.stringify({ chat_id: cfg.zalo_chat_id, text: String(text).slice(0, 1990) })
+  });
+  return r.getContentText();
+}
+function layZaloChatId() {
+  var cfg = caiDat_();
+  if (!cfg.zalo_bot_token) throw new Error('Chưa có dòng zalo_bot_token trong tab CaiDat');
+  var r = UrlFetchApp.fetch('https://bot-api.zaloplatforms.com/bot' + cfg.zalo_bot_token + '/getUpdates', {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true, payload: JSON.stringify({ timeout: 30 })
+  });
+  var j = JSON.parse(r.getContentText() || '{}');
+  var res = j.result ? (Array.isArray(j.result) ? j.result : [j.result]) : [];
+  var id = '';
+  res.forEach(function (u) { var m = u.message || u; if (m && m.chat && m.chat.id) id = m.chat.id; });
+  if (!id) throw new Error('Chưa thấy tin nhắn nào. Hãy nhắn cho bot một tin rồi chạy lại. Phản hồi: ' + r.getContentText().slice(0, 300));
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('CaiDat');
+  var v = sh.getDataRange().getValues(), done = false;
+  for (var i = 1; i < v.length; i++) if (v[i][0] === 'zalo_chat_id') { sh.getRange(i + 1, 2).setValue(id); done = true; }
+  if (!done) sh.appendRow(['zalo_chat_id', id, 'Mã Zalo người nhận báo đơn (tự điền)']);
+  cfg.zalo_chat_id = id;
+  Logger.log(zaloGui_(cfg, '✅ Đã kết nối! Từ giờ mỗi đơn đặt phòng trên web MienTay Lodge sẽ báo vào đây.'));
 }
