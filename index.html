@@ -18,7 +18,7 @@
 <link rel="preload" as="image" href="img/0978-m.webp" media="(max-width:700px)">
 <script>
 /* Tự tải bản mới: so mã phiên bản với version.json (không qua bộ nhớ đệm) */
-(function(){var B='20261221005426';if(!/^https?:/.test(location.protocol)||/claude/.test(location.host))return;
+(function(){var B='20261221005749';if(!/^https?:/.test(location.protocol)||/claude/.test(location.host))return;
 fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
  if(j&&j.v&&j.v!==B){var k='mtl-rl-'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
   location.replace(location.pathname+'?v='+j.v+location.hash)}}).catch(function(){})})();
@@ -525,7 +525,7 @@ header .wrap{transition:min-height .25s}header.solid .wrap{min-height:64px}
   const rvo=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');rvo.unobserve(en.target)}}),{threshold:.12});
   const watch=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>rvo.observe(el));
   // dynamic content
-  const exImg=[['0974','cup'],['0976','cam'],['0977','leaf'],['2044','bed']];
+  const exImg=[['0974','cup'],['2016','cam'],['0977','leaf'],['2044','bed']];
   const pics=['cong','0993','0985','0992','0990','0975','0974','0980','0986','0976','0977','0978','0979','0981','0982','0987','0988','1003','1004','1005','1006','1007','0989','0991','2000','2001','2002','2003','2004','2005','2006','2007','2008','2009','2010','2011','2012','2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','2026','2027','2028','2029','2030','2031','2032','2033','2034','2035','2036','2037','2038','2039','2040','2041','2042','2043','2044','2045','2046','2047','2048','2049','2050','2051','2052'];
   const g=$('gal');
   const REELS=[['851528827839646','0992'],['2031371447481002','0990'],['1577965166685125','0988'],['https://www.facebook.com/share/r/1DjUGuSGw1/','cong'],['https://www.facebook.com/share/r/1A283CGGLg/','0989'],['https://www.facebook.com/share/r/1EPV2HC1BA/','0976'],['https://www.facebook.com/share/v/1Chxk8pX86/','0987'],['https://www.facebook.com/share/r/1ANDNspXhB/','0980'],['https://www.facebook.com/share/r/1EtBdc2TwL/','1006'],['https://www.facebook.com/share/r/1Ktphom5hs/','0977'],['https://www.facebook.com/share/r/1FixXQAAem/','0986']];
