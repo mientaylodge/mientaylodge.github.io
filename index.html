@@ -18,7 +18,7 @@
 <link rel="preload" as="image" href="img/0978-m.webp" media="(max-width:700px)">
 <script>
 /* Tự tải bản mới: so mã phiên bản với version.json (không qua bộ nhớ đệm) */
-(function(){var B='20261221064947';if(!/^https?:/.test(location.protocol)||/claude/.test(location.host))return;
+(function(){var B='20261222070317';if(!/^https?:/.test(location.protocol)||/claude/.test(location.host))return;
 fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
  if(j&&j.v&&j.v!==B){var k='mtl-rl-'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
   location.replace(location.pathname+'?v='+j.v+location.hash)}}).catch(function(){})})();
@@ -51,7 +51,7 @@ a{color:inherit}img{display:block;max-width:100%}
 header{position:fixed;inset:0 0 auto;z-index:10;color:#fff;transition:background .25s}
 header.solid,header.open{background:rgba(18,41,26,.96)}
 header .wrap{display:flex;align-items:center;gap:clamp(8px,2vw,22px);min-height:76px}
-.logo img{display:block;height:62px;width:auto;background:#fffaf0;border-radius:14px;padding:3px 10px;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:height .25s}header.solid .logo img{height:52px}@media(max-width:620px){.logo img{height:48px;padding:2px 8px}header.solid .logo img{height:44px}}.flogo img{height:96px;padding:6px 14px}
+.logo img{display:block;height:74px;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5));transition:height .25s}header.solid .logo img{height:58px;filter:none}@media(max-width:620px){.logo img{height:52px}header.solid .logo img{height:46px}}.flogo img{height:120px;filter:none}
 .sodo{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:34px;align-items:start}.smap{position:relative;display:block;border-radius:18px;overflow:hidden;box-shadow:0 18px 44px rgba(30,40,20,.22);border:6px solid var(--card)}.smap img{display:block;width:100%;height:auto;transition:transform .6s}.smap:hover img{transform:scale(1.03)}.smap .zoom{position:absolute;right:14px;bottom:14px;background:rgba(18,41,26,.85);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px}.zones{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:14.5px}.zones li{display:flex;gap:10px;align-items:flex-start;line-height:1.35}.zones b{flex:0 0 26px;height:26px;border-radius:50%;background:var(--green);color:#fff8e1;display:grid;place-items:center;font-size:12px}@media(max-width:960px){.sodo{grid-template-columns:1fr}}@media(max-width:480px){.zones{grid-template-columns:1fr}}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
 .logo svg{width:46px;height:40px;color:var(--gold)}
@@ -301,7 +301,7 @@ header .wrap{transition:min-height .25s}header.solid .wrap{min-height:64px}
   <symbol id="bed" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M3 19V7M3 13h18v6M21 19v-4a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="11" r="1.5"/></g></symbol>
 </svg>
 <header id="hd"><div class="wrap">
-  <a class="logo" href="#top"><img src="img/logo.webp" alt="Mientay Lodge – Khu du lịch sinh thái, nghỉ dưỡng Sa Đéc" width="640" height="303"></a>
+  <a class="logo" href="#top"><img src="img/logo-c.webp" alt="Mientay Lodge – Café sinh thái, nghỉ dưỡng Sa Đéc" width="720" height="464"></a>
   <nav id="nav"><a href="#top" class="on" data-en="Home">Trang chủ</a><a href="#gioi-thieu" data-en="About">Giới thiệu</a><a href="#luu-tru" data-en="Stay">Lưu trú</a><a href="#am-thuc" data-en="Café">Ẩm thực &amp; Café</a><a href="#trai-nghiem" data-en="Experiences">Trải nghiệm</a><a href="#thu-vien" data-en="Gallery">Thư viện</a><a href="#video" data-en="Videos">Video</a><a href="#duong-den" data-en="Getting here">Đường đến</a></nav>
   <div class="hbtn">
     <div class="lang"><select id="lang" aria-label="Ngôn ngữ / Language"><option value="vi">🇻🇳 Tiếng Việt</option><option value="en">🇬🇧 English</option><option value="zh">🇨🇳 中文</option><option value="ko">🇰🇷 한국어</option><option value="ja">🇯🇵 日本語</option><option value="fr">🇫🇷 Français</option></select></div>
@@ -496,7 +496,7 @@ header .wrap{transition:min-height .25s}header.solid .wrap{min-height:64px}
 </div></section>
 
 <footer><div class="wrap">
-  <a class="logo flogo" href="#top"><img src="img/logo.webp" alt="Mientay Lodge – Khu du lịch sinh thái, nghỉ dưỡng Sa Đéc" width="640" height="303" loading="lazy"></a>
+  <a class="logo flogo" href="#top"><img src="img/logo-c.webp" alt="Mientay Lodge – Café sinh thái, nghỉ dưỡng Sa Đéc" width="720" height="464" loading="lazy"></a>
   <ul>
     <li><svg><use href="#pin"/></svg><span data-en="Tran Thi Nhuong St, Tan Duong, Dong Thap">Trần Thị Nhượng, Tân Dương, Đồng Tháp</span></li>
     <li><svg><use href="#phone"/></svg><a href="tel:0976133999">0976 133 999</a></li>
