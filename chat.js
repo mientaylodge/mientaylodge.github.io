@@ -13,12 +13,14 @@
   const UI = {
     vi: { sub: 'Trợ lý du lịch của bạn', hi: 'Xin chào! 👋\nMình là trợ lý của MienTay Lodge.\nBạn cần mình hỗ trợ gì hôm nay?', ph: 'Nhập câu hỏi của bạn...', send: 'Gửi', min: 'Thu nhỏ', close: 'Đóng và xóa trò chuyện', open: 'Mở trợ lý trò chuyện',
       menu: ['Xem phòng & giá', 'Đặt phòng', 'Hướng dẫn di chuyển', 'Tiện ích & dịch vụ', 'Thông tin khác'],
-      more: { hours: 'Giờ mở cửa', cafe: 'Café & ẩm thực', map: 'Các khu tham quan', park: 'Bãi đậu xe', group: 'Đi đoàn, sự kiện', offer: 'Ưu đãi', story: 'Câu chuyện Lodge', contact: 'Liên hệ' },
-      b: { call: 'Gọi điện', zalo: 'Nhắn Zalo', mess: 'Messenger', form: 'Điền phiếu đặt', photos: 'Xem ảnh', prices: 'Xem bảng giá', dir: 'Chỉ đường từ chỗ tôi', gmap: 'Mở Google Maps', plan: 'Xem sơ đồ', offers: 'Xem ưu đãi', read: 'Đọc câu chuyện', back: 'Xem các mục khác', fb: 'Xem Facebook' }, until: 'đến' },
+      more: { faq: 'Câu hỏi thường gặp', hours: 'Giờ mở cửa', cafe: 'Café & ẩm thực', map: 'Các khu tham quan', park: 'Bãi đậu xe', group: 'Đi đoàn, sự kiện', offer: 'Ưu đãi', story: 'Câu chuyện Lodge', contact: 'Liên hệ' },
+      b: { call: 'Gọi điện', zalo: 'Nhắn Zalo', mess: 'Messenger', form: 'Điền phiếu đặt', photos: 'Xem ảnh', prices: 'Xem bảng giá', dir: 'Chỉ đường từ chỗ tôi', gdir: 'Xem đường đi', gmap: 'Mở Google Maps', plan: 'Xem sơ đồ', offers: 'Xem ưu đãi', read: 'Đọc câu chuyện', back: 'Xem các mục khác', fb: 'Xem Facebook', video: 'Xem video', rev: 'Đánh giá Facebook' },
+      faq: 'Bạn muốn hỏi về nhóm nào?', pickq: 'Bạn chọn câu hỏi nhé:', groups: ['Đặt phòng', 'Tham quan', 'Đường đi', 'Giờ mở cửa & ăn uống', 'Thông tin khác'], until: 'đến' },
     en: { sub: 'Your travel assistant', hi: 'Hello! 👋\nI am the MienTay Lodge assistant.\nHow can I help you today?', ph: 'Type your question...', send: 'Send', min: 'Minimise', close: 'Close and clear chat', open: 'Open chat assistant',
       menu: ['Rooms & rates', 'Book a stay', 'Getting here', 'Facilities & services', 'Other information'],
-      more: { hours: 'Opening hours', cafe: 'Café & food', map: 'Areas to visit', park: 'Parking', group: 'Groups & events', offer: 'Offers', story: 'Our story', contact: 'Contact' },
-      b: { call: 'Call', zalo: 'Zalo', mess: 'Messenger', form: 'Fill in booking form', photos: 'See photos', prices: 'See price list', dir: 'Directions from me', gmap: 'Open Google Maps', plan: 'See site map', offers: 'See offers', read: 'Read our story', back: 'Other topics', fb: 'See Facebook' }, until: 'until' },
+      more: { faq: 'Common questions', hours: 'Opening hours', cafe: 'Café & food', map: 'Areas to visit', park: 'Parking', group: 'Groups & events', offer: 'Offers', story: 'Our story', contact: 'Contact' },
+      b: { call: 'Call', zalo: 'Zalo', mess: 'Messenger', form: 'Fill in booking form', photos: 'See photos', prices: 'See price list', dir: 'Directions from me', gdir: 'See the route', gmap: 'Open Google Maps', plan: 'See site map', offers: 'See offers', read: 'Read our story', back: 'Other topics', fb: 'See Facebook', video: 'Watch videos', rev: 'Facebook reviews' },
+      faq: 'Which topic is your question about?', pickq: 'Pick a question:', groups: ['Booking', 'Visiting', 'Directions', 'Hours & food', 'Other'], until: 'until' },
     zh: { sub: '您的旅行助手', hi: '您好！👋\n我是 MienTay Lodge 的助手。\n今天有什么可以帮您？', ph: '请输入您的问题...', send: '发送', min: '最小化', close: '关闭并清除对话', open: '打开聊天助手',
       menu: ['客房与价格', '预订住宿', '交通指南', '设施与服务', '其他信息'],
       more: { hours: '营业时间', cafe: '咖啡与餐饮', map: '游览区域', park: '停车场', group: '团体与活动', offer: '优惠', story: '我们的故事', contact: '联系方式' },
@@ -43,7 +45,7 @@
       room: 'MienTay Lodge có khu homestay: những căn nhà gạch mái lá mộc mạc giữa vườn hoa, yên bình và gần gũi.',
       noprice: 'Bảng giá đang được cập nhật trên trang. Bạn gọi hoặc nhắn Zalo để được báo giá chính xác nhé.',
       price: 'Đây là bảng giá hiện có:',
-      book: 'Bạn điền phiếu đặt trên trang (ngày đến, số khách, số điện thoại), Lodge nhận được ngay và sẽ gọi lại xác nhận phòng trống. Cần gấp thì gọi hoặc nhắn Zalo nhé.',
+      book: 'Cách đặt phòng trên trang:\n1. Bấm nút "Điền phiếu đặt" bên dưới, dịch vụ Lưu trú, nghỉ dưỡng đã được chọn sẵn.\n2. Chọn số khách, ngày đến, ngày về và giờ dự kiến.\n3. Ghi tên và số điện thoại. Có yêu cầu riêng thì ghi ở phần Ghi chú.\n4. Bấm "Đặt phòng qua Zalo". Trang báo đặt hẹn thành công là Lodge đã nhận được phiếu.\n5. Lodge gọi lại để xác nhận phòng trống và giá.\n\nTrên điện thoại, nếu bảng chia sẻ hiện ra, bạn có thể chọn Zalo để gửi thêm ảnh phiếu hoặc đóng lại.',
       way: 'Lodge nằm trên đường Trần Thị Nhượng, Tân Dương, Đồng Tháp, thuộc khu làng hoa Sa Đéc. Có 2 cổng vào, đều từ đường Trần Thị Nhượng. Bấm chỉ đường để Google Maps tính quãng đường và thời gian đi.',
       svc: 'Tại Lodge có:\n• Khu café và nhà hàng ẩm thực\n• Khu homestay giữa vườn hoa\n• Vườn hoa check-in, vườn nho, rừng nhiệt đới\n• Khu trải nghiệm trồng hoa kiểng\n• Quầy lưu niệm, bãi xe ô tô và xe 2 bánh, khu WC',
       other: 'Bạn muốn biết thêm về mục nào?',
@@ -65,7 +67,7 @@
       room: 'MienTay Lodge has a homestay area: rustic brick cottages with thatched roofs in a flower garden, peaceful and homely.',
       noprice: 'The price list is still being updated on this site. Please call or message us on Zalo for exact rates.',
       price: 'Here is the current price list:',
-      book: 'Fill in the booking form on this page (arrival date, guests, phone number). The Lodge receives it right away and will call you back to confirm availability. If it is urgent, please call or use Zalo.',
+      book: 'How to book a stay:\n1. Tap "Fill in booking form" below. Overnight stay is already selected.\n2. Choose the number of guests, arrival and departure dates, and arrival time.\n3. Enter your name and phone number. Add any request in the note.\n4. Tap "Book via Zalo". When the page says your booking was successful, the Lodge has received your form.\n5. The Lodge calls you back to confirm availability and price.\n\nOn a phone, if a share sheet opens, you can pick Zalo to also send the form as an image, or just close it.',
       way: 'We are on Tran Thi Nhuong Street, Tan Duong, Dong Thap, in the Sa Dec flower village area. There are 2 gates, both reached from Tran Thi Nhuong Street. Tap directions and Google Maps will work out distance and travel time.',
       svc: 'At the Lodge you will find:\n• Café and restaurant\n• Homestay area in a flower garden\n• Flower gardens for photos, a vineyard and a tropical forest\n• Flower-growing experience area\n• Souvenir counter, car and motorbike parking, toilets',
       other: 'What would you like to know more about?',
@@ -87,7 +89,7 @@
       room: 'MienTay Lodge 设有民宿区：花园中的茅草屋顶砖房，质朴宁静，温馨亲切。',
       noprice: '价目表仍在更新中。请致电或通过 Zalo 联系我们获取准确价格。',
       price: '当前价目表：',
-      book: '请填写本页的预订单（到达日期、人数、电话），我们会立即收到，并致电确认是否有空房。如需加急，请直接致电或使用 Zalo。',
+      book: '预订住宿步骤：\n1. 点击下方“填写预订单”，服务已自动选为“住宿”。\n2. 选择人数、到达日期、离开日期和预计时间。\n3. 填写姓名和电话，如有特别要求请写在备注中。\n4. 点击“通过 Zalo 预订”。页面显示预约成功，即表示我们已收到。\n5. 我们会致电确认空房和价格。\n\n手机上如弹出分享窗口，可选择 Zalo 再发送预订单图片，也可直接关闭。',
       way: '我们位于同塔省 Tân Dương，Trần Thị Nhượng 路，属于沙沥花村地区。共有 2 个入口，均从 Trần Thị Nhượng 路进入。点击导航，Google 地图会计算距离和时间。',
       svc: '园区设有：\n• 咖啡区和餐厅\n• 花园民宿区\n• 花园打卡点、葡萄园、热带雨林\n• 花卉种植体验区\n• 纪念品柜台、汽车和摩托车停车场、洗手间',
       other: '您想了解哪方面？',
@@ -109,7 +111,7 @@
       room: 'MienTay Lodge에는 홈스테이 구역이 있습니다. 꽃정원 속 초가지붕 벽돌집으로, 소박하고 평화로운 공간입니다.',
       noprice: '요금표는 아직 업데이트 중입니다. 정확한 요금은 전화나 Zalo로 문의해 주세요.',
       price: '현재 요금표입니다:',
-      book: '이 페이지의 예약서(도착일, 인원, 전화번호)를 작성해 주시면 바로 접수되며, 빈 객실 확인을 위해 전화드리겠습니다. 급하시면 전화나 Zalo를 이용해 주세요.',
+      book: '숙박 예약 방법:\n1. 아래 \'예약서 작성\'을 누르세요. 서비스는 \'숙박\'으로 선택되어 있습니다.\n2. 인원, 도착일, 출발일, 예상 시간을 선택하세요.\n3. 이름과 전화번호를 입력하고, 요청 사항은 메모에 적어 주세요.\n4. \'Zalo로 예약하기\'를 누르세요. 예약 완료 메시지가 나오면 접수된 것입니다.\n5. 빈 객실과 요금 확인을 위해 전화드립니다.\n\n휴대폰에서 공유 창이 열리면 Zalo를 선택해 예약서 이미지를 추가로 보내거나 닫으셔도 됩니다.',
       way: '동탑성 Tân Dương, Trần Thị Nhượng 거리, 사덱 꽃마을 지역에 있습니다. 입구는 2곳이며 모두 Trần Thị Nhượng 거리에서 들어옵니다. 길찾기를 누르면 Google 지도가 거리와 시간을 계산해 줍니다.',
       svc: '시설 안내:\n• 카페와 레스토랑\n• 꽃정원 속 홈스테이\n• 포토존 꽃정원, 포도원, 열대숲\n• 꽃 심기 체험 구역\n• 기념품 코너, 자동차·오토바이 주차장, 화장실',
       other: '어떤 내용이 궁금하신가요?',
@@ -131,7 +133,7 @@
       room: 'MienTay Lodge にはホームステイエリアがあります。花園の中に建つ草ぶき屋根のレンガの家で、素朴で穏やかな空間です。',
       noprice: '料金表は現在更新中です。正確な料金はお電話または Zalo でお問い合わせください。',
       price: '現在の料金表です：',
-      book: 'このページの予約フォーム（到着日、人数、電話番号）にご記入ください。すぐに届き、空室確認のお電話を差し上げます。お急ぎの場合はお電話か Zalo をご利用ください。',
+      book: '宿泊予約の手順：\n1. 下の「予約フォームへ」を押します。サービスは「宿泊」が選択済みです。\n2. 人数、到着日、出発日、到着予定時刻を選びます。\n3. お名前と電話番号を入力し、ご要望は備考にご記入ください。\n4. 「Zaloで予約する」を押します。予約完了の表示が出れば受付済みです。\n5. 空室と料金の確認のお電話を差し上げます。\n\nスマートフォンで共有画面が開いたら、Zalo を選んで予約票の画像も送るか、そのまま閉じてください。',
       way: 'ドンタップ省 Tân Dương の Trần Thị Nhượng 通り、サデック花村エリアにあります。入口は 2 か所あり、どちらも Trần Thị Nhượng 通りから入れます。ルートを押すと Google マップが距離と時間を計算します。',
       svc: '施設のご案内：\n• カフェとレストラン\n• 花園の中のホームステイ\n• フォトスポットの花園、ぶどう園、熱帯林\n• 花の栽培体験エリア\n• お土産コーナー、自動車・バイク駐車場、お手洗い',
       other: '何についてお知りになりたいですか？',
@@ -153,7 +155,7 @@
       room: 'MienTay Lodge dispose d’un espace homestay : des maisonnettes en brique au toit de chaume, au milieu d’un jardin fleuri, simples et paisibles.',
       noprice: 'Les tarifs sont en cours de mise à jour sur ce site. Appelez-nous ou écrivez-nous sur Zalo pour un prix exact.',
       price: 'Voici les tarifs actuels :',
-      book: 'Remplissez le formulaire sur cette page (date d’arrivée, nombre de personnes, téléphone). Le Lodge le reçoit aussitôt et vous rappellera pour confirmer les disponibilités. En cas d’urgence, appelez ou utilisez Zalo.',
+      book: 'Pour réserver un séjour :\n1. Touchez « Remplir le formulaire » ci-dessous. Le service « Nuitée » est déjà choisi.\n2. Choisissez le nombre de personnes, les dates d’arrivée et de départ, et l’heure prévue.\n3. Indiquez votre nom et votre téléphone. Ajoutez vos demandes dans la note.\n4. Touchez « Réserver via Zalo ». Dès que la page confirme l’enregistrement, le Lodge a reçu votre demande.\n5. Le Lodge vous rappelle pour confirmer la disponibilité et le prix.\n\nSur téléphone, si le menu de partage s’ouvre, choisissez Zalo pour envoyer aussi l’image du formulaire, ou fermez-le.',
       way: 'Nous sommes rue Trần Thị Nhượng, Tân Dương, Đồng Tháp, dans le secteur du village des fleurs de Sa Đéc. Il y a 2 entrées, toutes deux depuis la rue Trần Thị Nhượng. Touchez « Itinéraire » et Google Maps calculera la distance et la durée.',
       svc: 'Sur place :\n• Café et restaurant\n• Homestay au milieu des fleurs\n• Jardins fleuris pour vos photos, vigne et forêt tropicale\n• Atelier de culture des fleurs\n• Souvenirs, parking voitures et motos, toilettes',
       other: 'Que souhaitez-vous savoir ?',
@@ -177,7 +179,7 @@
   const K = {
     room: 'phòng|phòng nghỉ|giá phòng|xem phòng|loại phòng|homestay|lưu trú|nghỉ đêm|qua đêm|ngủ lại|ở lại|nghỉ dưỡng|khách sạn|nhà nghỉ|room|rooms|room rate|room rates|stay|overnight|accommodation|cottage|hotel|chambre|chambres|nuit|hébergement|客房|房间|房價|房价|住宿|民宿|객실|방|숙박|숙소|部屋|客室|宿泊|泊ま',
     price: 'giá|giá cả|bảng giá|báo giá|bao nhiêu|bao nhiêu tiền|nhiêu tiền|chi phí|tiền vé|giá vé|=vé|vé vào cổng|vé cổng|vé tham quan|mua vé|có tốn phí|tính tiền|tính phí|mất tiền|=tiền|miễn phí|thu phí|price|prices|rate|rates|cost|how much|ticket|tickets|entrance fee|fee|free entry|prix|tarif|tarifs|combien|billet|entrée payante|价格|多少钱|门票|费用|票价|가격|요금|얼마|입장료|料金|値段|いくら|入場料',
-    book: 'đặt phòng|book phòng|đặt chỗ|đặt lịch|đặt trước|đặt hẹn|đặt dịch vụ|đặt bàn|thuê phòng|còn phòng|hết phòng|phòng trống|còn chỗ|giữ chỗ|=đặt|book|booking|reserve|reservation|availability|available|réserver|réservation|disponible|disponibilité|预订|预约|订房|空房|예약|빈방|予約|空室',
+    book: 'đặt phòng|cách đặt phòng|cách đặt|hướng dẫn đặt phòng|hướng dẫn đặt|đặt phòng như thế nào|đặt phòng thế nào|đặt phòng làm sao|đặt phòng sao|đặt phòng ở đâu|how to book|how do i book|comment réserver|怎么预订|예약 방법|予約方法|book phòng|đặt chỗ|đặt lịch|đặt trước|đặt hẹn|đặt dịch vụ|đặt bàn|thuê phòng|còn phòng|hết phòng|phòng trống|còn chỗ|giữ chỗ|=đặt|book|booking|reserve|reservation|availability|available|réserver|réservation|disponible|disponibilité|预订|预约|订房|空房|예약|빈방|予約|空室',
     way: 'đường đi|chỉ đường|đường đến|đường tới|cách đi|đi như thế nào|đi thế nào|đi sao|đi bằng gì|di chuyển|hướng dẫn di chuyển|địa chỉ|ở đâu|chỗ nào|nằm đâu|vị trí|bản đồ|google map|google maps|bao xa|mấy km|bao nhiêu km|cách bao xa|cách bao nhiêu km|mất bao lâu|đi mất bao lâu|từ sài gòn|từ cần thơ|từ cao lãnh|từ vĩnh long|từ hồ chí minh|address|where|location|directions|direction|how to get|get there|how far|distance|adresse|où|itinéraire|comment venir|地址|在哪|怎么去|怎么走|位置|交通|路线|주소|어디|위치|가는 길|오시는 길|길찾기|住所|どこ|場所|行き方|アクセス',
     svc: 'tiện ích|tiện nghi|dịch vụ|có gì|có những gì|có gì chơi|chơi gì|trải nghiệm|hoạt động|vui chơi|trồng hoa|quà lưu niệm|lưu niệm|nhà vệ sinh|toilet|=wc|facilities|services|service|amenities|activities|things to do|what to do|souvenir|restroom|activités|souvenirs|toilettes|que faire|设施|服务|活动|体验|洗手间|厕所|纪念品|시설|서비스|체험|화장실|기념품|施設|サービス|体験|トイレ|お土産',
     hours: 'giờ mở cửa|mở cửa|đóng cửa|mấy giờ|mấy giờ mở cửa|mấy giờ đóng cửa|giờ hoạt động|giờ giấc|hoạt động mấy giờ|cuối tuần|ngày lễ|chủ nhật|=tết|open|opening|opening hours|hours|close|closing|what time|horaire|horaires|ouvert|ouverture|fermeture|营业时间|几点|开门|关门|开放时间|영업시간|몇 시|몇시|오픈|営業時間|何時|開店|閉店|定休日',
@@ -201,8 +203,10 @@
   const CJK = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
   // hoà/hòa, thuỷ/thủy... là một chữ: so theo chữ gốc và dấu thanh, không theo vị trí dấu
   const key = w => { const d = w.normalize('NFD'), tone = (d.match(/[\u0300\u0301\u0303\u0309\u0323]/g) || []).join(''); return d.replace(/[\u0300\u0301\u0303\u0309\u0323]/g, '').normalize('NFC') + tone; };
+  const QA = window.MTL_QA || []; // 40 câu hỏi thường gặp, nằm trong hoi-dap.js
+  const LIST = QA.map((x, i) => ['q' + i, x.k + '|' + x.q + '|' + x.qe]).concat(Object.keys(K).map(t => [t, K[t]]));
   const PH = [];
-  for (const t in K) for (let p of K[t].split('|')) {
+  for (const [t, words] of LIST) for (let p of words.split('|')) {
     const exact = p[0] === '='; if (exact) p = p.slice(1);
     p = norm(p);
     PH.push(CJK.test(p) ? { t, cjk: p, len: p.length } : { t, w: p.split(' ').map(x => ({ k: key(x), a: strip(x) })), exact, len: p.replace(/ /g, '').length + p.split(' ').length * 2 });
@@ -218,6 +222,9 @@
         if (p.w.every((w, j) => { const u = W[i + j]; return u && (u.k === w.k || (!p.exact && u.a === w.a)); })) { add(p, p.len); for (let j = 0; j < p.w.length; j++) W[i + j] = null; }
     }
     let r = Object.keys(score).sort((a, b) => score[b] - score[a]);
+    // câu hỏi thường gặp cụ thể hơn chủ đề chung nên được ưu tiên
+    const faq = r.find(t => /^q\d/.test(t));
+    if (faq && !(score.nodata > score[faq])) return score.price ? [faq, 'price'] : [faq];
     const real = r.filter(t => t !== 'hello' && t !== 'thanks');
     if (real.length) r = real;
     // "giá phòng", "đặt phòng giá bao nhiêu": phần phòng đã kèm bảng giá
@@ -236,6 +243,14 @@
   const link = (n, href) => ({ n, href });
   const go = (n, id, f) => ({ n, id, f });
   const CONTACT = () => [link('call', 'tel:' + PHONE.replace(/ /g, '')), link('zalo', 'https://zalo.me/' + ZALO.replace(/ /g, '')), link('mess', 'https://m.me/61554325952330')];
+  const dir = from => 'https://www.google.com/maps/dir/?api=1' + (from ? '&origin=' + encodeURIComponent(from) : '') + '&destination=' + encodeURIComponent(DEST);
+  const svc = i => () => { const d = document.getElementById('dv'); if (d) d.selectedIndex = i; };
+  const BTN = k => {
+    const c = { call: 0, zalo: 1, mess: 2 }[k];
+    if (c != null) return CONTACT()[c];
+    if (k.startsWith('tu:')) return { n: 'gdir', href: dir(k.slice(3)) };
+    return { form: go('form', 'dat-dich-vu', svc(3)), cafe: go('form', 'dat-dich-vu', svc(0)), group: go('form', 'dat-dich-vu', svc(4)), plan: go('plan', 'so-do'), photos: go('photos', 'thu-vien'), video: go('video', 'video'), read: go('read', 'cau-chuyen'), dir: link('dir', dir()), gmap: link('gmap', MAPS), fb: link('fb', FB), rev: link('rev', FB + '&sk=reviews') }[k];
+  };
   const stay = () => { const d = document.getElementById('dv'); if (d) d.selectedIndex = 3; };
   const party = () => { const d = document.getElementById('dv'); if (d) d.selectedIndex = 4; };
 
@@ -244,6 +259,9 @@
     const a = A[lang()], d = sheet(), bg = (d.banggia || []).filter(r => r.muc && r.gia), ud = d.uudai || [];
     const rows = bg.slice(0, 10).map(r => [pick(r, 'muc') + (r.ghichu ? ' (' + r.ghichu + ')' : ''), r.gia]);
     const PR = go('prices', 'bang-gia');
+    if (/^q\d/.test(t)) { const x = QA[+t.slice(1)], vi = lang() === 'vi'; return { img: x.img, text: (vi ? x.a : x.ae).replace('{H}', hours()), btns: x.b ? x.b.split(',').map(BTN) : null }; }
+    if (/^g\d/.test(t)) { const vi = lang() === 'vi'; return { text: UI[lang()].pickq, list: QA.map((x, i) => [vi ? x.q : x.qe, 'q' + i, x.g]).filter(x => x[2] === +t.slice(1)) }; }
+    if (t === 'faq') return { text: UI[lang()].faq, list: UI[lang()].groups.map((n, i) => [n, 'g' + i]) };
     switch (t) {
       case 'room': return { img: 'img/2044-s.webp', text: a.room + '\n\n' + (rows.length ? a.price : a.noprice), rows, btns: [go('form', 'dat-dich-vu', stay), ...(rows.length ? [PR] : []), go('photos', 'thu-vien'), ...CONTACT().slice(0, 2)] };
       case 'price': return { text: rows.length ? a.price : a.noprice, rows, btns: [...(rows.length ? [PR] : []), ...CONTACT()] };
@@ -296,6 +314,7 @@
 .cb-o{display:grid;gap:7px;width:100%}
 .cb-o button{display:flex;align-items:center;gap:16px;min-height:44px;padding:0 18px;border:1px solid var(--cb-line);border-radius:999px;background:var(--card);color:var(--ink);font:500 15px "Be Vietnam Pro",system-ui,sans-serif;text-align:left;cursor:pointer}
 .cb-o svg{width:24px;height:24px;flex:none;color:var(--cb-ic)}
+.cb-q button{border-radius:14px;padding:9px 14px;line-height:1.4}
 .cb-k{display:flex;flex-wrap:wrap;gap:8px}
 .cb-k a,.cb-k button{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--cb-ic);border-radius:999px;background:var(--card);color:var(--cb-ic);font:600 14px "Be Vietnam Pro",system-ui,sans-serif;text-decoration:none;cursor:pointer}
 .cb-k .p{background:#1c3d21;border-color:#1c3d21;color:#fff}
@@ -354,6 +373,7 @@
     c.append(t);
     if (r.btns) c.append(chips(r.btns));
     if (r.menu) c.append(menu());
+    if (r.list) { const o = el('div', 'cb-o cb-q'); r.list.forEach(([n, id]) => { const b = el('button', '', n); b.type = 'button'; b.onclick = () => ask(n, [id]); o.append(b); }); c.append(o); }
     if (r.more) { const k = el('div', 'cb-k'), m = UI[lang()].more; for (const id in m) { const b = el('button', '', m[id]); b.type = 'button'; b.onclick = () => ask(m[id], [id]); k.append(b); } c.append(k); }
     row.append(av, c); log.append(row); return row;
   }
