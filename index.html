@@ -18,7 +18,7 @@
 <link rel="preload" as="image" href="img/0978-m.webp" media="(max-width:700px)">
 <script>
 /* Tự tải bản mới: so mã phiên bản với version.json (không qua bộ nhớ đệm) */
-(function(){var B='20261222093944';if(!/^https?:/.test(location.protocol)||/claude/.test(location.host))return;
+(function(){var B='20261228033602';if(!/^https?:/.test(location.protocol)||/claude/.test(location.host))return;
 fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
  if(j&&j.v&&j.v!==B){var k='mtl-rl-'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
   location.replace(location.pathname+'?v='+j.v+location.hash)}}).catch(function(){})})();
@@ -188,7 +188,7 @@ section{padding:76px 0;position:relative}
 .vcta{text-align:center;margin-top:22px}
 #vd{width:min(92vw,420px)}
 #vd .frame{position:relative;aspect-ratio:9/16;max-height:80vh;margin:0 auto;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-#vd iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#vd iframe,#vd video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#000}
 @media(max-width:600px){.cf{padding-inline:calc(50% - 110px);gap:16px}.cfc{flex-basis:220px}}
 @media(prefers-reduced-motion:reduce){.cfc,.cfc img{transition:none}.cfc.on .pl:before{animation:none}}
 dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
@@ -574,12 +574,12 @@ header .wrap{transition:min-height .25s}header.solid .wrap{min-height:64px}
   const exImg=[['0974','cup'],['2016','cam'],['0977','leaf'],['2044','bed']];
   const pics=['cong','0993','0985','0992','0990','0975','0974','0980','0986','0976','0977','0978','0979','0981','0982','0987','0988','1003','1004','1005','1006','1007','0989','0991','2000','2001','2002','2003','2004','2005','2006','2007','2008','2009','2010','2011','2012','2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','2026','2027','2028','2029','2030','2031','2032','2033','2034','2035','2036','2037','2038','2039','2040','2041','2042','2043','2044','2045','2046','2047','2048','2049','2050','2051','2052'];
   const g=$('gal');
-  const REELS=[['851528827839646','0992'],['2031371447481002','0990'],['1577965166685125','0988'],['https://www.facebook.com/share/r/1DjUGuSGw1/','cong'],['https://www.facebook.com/share/r/1A283CGGLg/','0989'],['https://www.facebook.com/share/r/1EPV2HC1BA/','0976'],['https://www.facebook.com/share/v/1Chxk8pX86/','0987'],['https://www.facebook.com/share/r/1ANDNspXhB/','0980'],['https://www.facebook.com/share/r/1EtBdc2TwL/','1006'],['https://www.facebook.com/share/r/1Ktphom5hs/','0977'],['https://www.facebook.com/share/r/1FixXQAAem/','0986']];
-  let cfi=1,cft;
+  const REELS=[['mp4:videos/mientay-lodge-1.mp4','clip1'],['851528827839646','0992'],['2031371447481002','0990'],['1577965166685125','0988'],['https://www.facebook.com/share/r/1DjUGuSGw1/','cong'],['https://www.facebook.com/share/r/1A283CGGLg/','0989'],['https://www.facebook.com/share/r/1EPV2HC1BA/','0976'],['https://www.facebook.com/share/v/1Chxk8pX86/','0987'],['https://www.facebook.com/share/r/1ANDNspXhB/','0980'],['https://www.facebook.com/share/r/1EtBdc2TwL/','1006'],['https://www.facebook.com/share/r/1Ktphom5hs/','0977'],['https://www.facebook.com/share/r/1FixXQAAem/','0986']];
+  let cfi=0,cft;
   const fbI='<svg viewBox="0 0 24 24"><use href="#fb"/></svg>',plI='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>';
   function vids(){const [L,S]=T[lang].vid,cf=$('cf');
-    cf.innerHTML=REELS.map(([id,img],i)=>{const share=/^https/.test(id),u=share?id:'https://www.facebook.com/reel/'+id;
-      return `<a class="cfc" href="${u}" data-i="${i}" data-embed="${share?'':u}"><img src="img/${img}-s.webp" alt="" loading="lazy"><span class="tag">${fbI}Reels</span><span class="pl">${plI}</span><span class="cap"><b>${L} ${i+1}</b><small>MienTay Lodge ${S}</small></span></a>`}).join('');
+    cf.innerHTML=REELS.map(([id,img],i)=>{const mp4=id.startsWith('mp4:'),share=/^https/.test(id),u=mp4?id.slice(4):share?id:'https://www.facebook.com/reel/'+id;
+      return `<a class="cfc" href="${u}" data-i="${i}" data-embed="${share||mp4?'':u}"${mp4?` data-mp4="${u}" data-poster="img/${img}-s.webp"`:''}><img src="img/${img}-s.webp" alt="" loading="lazy"><span class="tag">${mp4?'▶ Video':fbI+'Reels'}</span><span class="pl">${plI}</span><span class="cap"><b>${L} ${i+1}</b><small>MienTay Lodge ${mp4?"· Sa Đéc":S}</small></span></a>`}).join('');
     $('cfbar').innerHTML=REELS.map((_,i)=>`<button type="button" aria-label="${L} ${i+1}" data-i="${i}"></button>`).join('');
     requestAnimationFrame(()=>{cfGo(cfi,true);cfFx()});
   }
@@ -595,6 +595,7 @@ header .wrap{transition:min-height .25s}header.solid .wrap{min-height:64px}
   $('cfbar').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cfGo(+b.dataset.i);cfAuto()}});
   $('cf').addEventListener('click',e=>{const a=e.target.closest('.cfc');if(!a)return;const i=+a.dataset.i;
     if(i!==cfi){e.preventDefault();cfGo(i);cfAuto();return}
+    if(a.dataset.mp4){e.preventDefault();$('vdf').innerHTML=`<video src="${a.dataset.mp4}" poster="${a.dataset.poster}" controls autoplay playsinline></video>`;$('vd').showModal();stopAuto();return}
     if(a.dataset.embed&&!preview){e.preventDefault();$('vdf').innerHTML=`<iframe title="Video" src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(a.dataset.embed)}&show_text=false&autoplay=true&width=420" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>`;$('vd').showModal();stopAuto()}});
   const closeV=()=>{$('vdf').innerHTML='';$('vd').close()};$('vdc').onclick=closeV;$('vd').addEventListener('click',e=>{if(e.target===$('vd'))closeV()});$('vd').addEventListener('close',()=>{$('vdf').innerHTML='';cfAuto()});
   $('cf').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();cfGo(cfi+1)}if(e.key==='ArrowLeft'){e.preventDefault();cfGo(cfi-1)}});
@@ -712,7 +713,7 @@ header .wrap{transition:min-height .25s}header.solid .wrap{min-height:64px}
   ['gioi-thieu','luu-tru','am-thuc','trai-nghiem','thu-vien','duong-den'].forEach(i=>io.observe($(i)));
 }
 </script>
-<script src="hoi-dap.js?v=20261222093944"></script>
-<script src="chat.js?v=20261222093944"></script>
+<script src="hoi-dap.js?v=20261228033602"></script>
+<script src="chat.js?v=20261228033602"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body></html>
